@@ -4,12 +4,31 @@ function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    function onScroll() {
-      setVisible(window.scrollY > 400);
+    let ticking = false;
+    let last = false;
+
+    function update() {
+      ticking = false;
+      const show = window.scrollY > 400;
+      if (show !== last) {
+        last = show;
+        setVisible(show);
+      }
     }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ticking = false;
+    };
   }, []);
 
   return (

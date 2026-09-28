@@ -33,7 +33,15 @@ function ProjectCard({ project }) {
   return (
     <article className="card-item">
       <div className="card-media">
-        <img src={project.image} alt={project.title} loading="lazy" />
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          width="600"
+          height="375"
+          sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
+        />
       </div>
       <div className="card-body-2">
         <div className="card-head">

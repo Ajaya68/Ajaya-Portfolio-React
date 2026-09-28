@@ -379,18 +379,17 @@ section[id] {
   border-radius: 28px;
   border: 1px solid var(--line);
   box-shadow: 0 30px 80px -30px rgba(14, 165, 233, 0.35);
-  animation: loadFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both,
-    heroFloat 5s ease-in-out 1.2s infinite;
+  /* Entrance only — the old infinite heroFloat repainted every frame */
+  animation: loadFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  will-change: auto;
 }
 
-@keyframes heroFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+/* Skip offscreen rendering until sections near viewport */
+section.projects,
+section.certs,
+section.contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* RESPONSIVE: <1000px */
@@ -945,6 +944,11 @@ section.contact {
 
   .tools-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Decorative blurred orbs are GPU-heavy on mobile — hide them */
+  .orb {
+    display: none;
   }
 
   .footer-card {

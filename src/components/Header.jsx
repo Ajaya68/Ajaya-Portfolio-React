@@ -12,8 +12,17 @@ function Header() {
       .map((item) => document.getElementById(item.id))
       .filter(Boolean);
 
-    function onScroll() {
-      setScrolled(window.scrollY > 20);
+    let ticking = false;
+    const scrolledRef = { current: false };
+    const activeRef = { current: "home" };
+
+    function update() {
+      ticking = false;
+      const isScrolled = window.scrollY > 20;
+      if (isScrolled !== scrolledRef.current) {
+        scrolledRef.current = isScrolled;
+        setScrolled(isScrolled);
+      }
 
       let current = sections.length ? sections[0].id : null;
       for (const section of sections) {
@@ -21,12 +30,25 @@ function Header() {
           current = section.id;
         }
       }
-      setActive(current);
+      if (current !== activeRef.current) {
+        activeRef.current = current;
+        setActive(current);
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ticking = false;
+    };
   }, []);
 
   const pills = navigation.filter((item) => item.id !== "contact");

@@ -21,6 +21,10 @@ function Hero() {
             src={personal.profileImage}
             alt="Ajaya profile"
             className="hero-profile-img"
+            fetchPriority="high"
+            decoding="async"
+            width="460"
+            height="460"
           />
           <h1
             className="hero-title load-item"

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 
 function Reveal({
   children,
@@ -14,11 +14,18 @@ function Reveal({
     const el = ref.current;
     if (!el) return;
 
+    // Already in view on mount (above the fold) — show immediately, no observer.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.unobserve(el);
+          observer.disconnect();
         }
       },
       { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
@@ -41,4 +48,4 @@ function Reveal({
   );
 }
 
-export default Reveal;
+export default memo(Reveal);
