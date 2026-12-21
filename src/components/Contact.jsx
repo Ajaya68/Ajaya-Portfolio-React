@@ -1,18 +1,17 @@
 import { useState } from "react";
+import personal from "../data/personal";
 import socialLinks from "../data/socialLinks";
 import Reveal from "./Reveal";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "b85a9274-5b58-44cd-92d8-8c4f5e756d53";
+const CONTACT_EMAIL = personal.contact.email;
 
 function Contact() {
   const [status, setStatus] = useState({
-    type: null, // "success" | "error" | "info"
+    type: null, // "success" | "error"
     message: "",
   });
-  const [sending, setSending] = useState(false);
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const name = form.name.value.trim();
@@ -34,36 +33,18 @@ function Contact() {
       return;
     }
 
-    setSending(true);
-    setStatus({ type: null, message: "" });
+    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    );
 
-    try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-      });
-      const result = await response.json();
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-      if (result.success) {
-        setStatus({
-          type: "success",
-          message: "✓ Message sent! I'll get back to you soon.",
-        });
-        form.reset();
-      } else {
-        setStatus({
-          type: "error",
-          message: "✕ Something went wrong. Please try again.",
-        });
-      }
-    } catch {
-      setStatus({
-        type: "error",
-        message: "✕ Something went wrong. Please try again.",
-      });
-    } finally {
-      setSending(false);
-    }
+    setStatus({
+      type: "success",
+      message: `✓ Opening your email app — your message is ready to send to ${CONTACT_EMAIL}.`,
+    });
+    form.reset();
   }
 
   const toastColor =
@@ -86,6 +67,11 @@ function Contact() {
                 Reach out today to discuss your project needs and start
                 collaborating on something amazing!
               </p>
+            </Reveal>
+            <Reveal delay={150} direction="left">
+              <a className="direct-mail" href={`mailto:${CONTACT_EMAIL}`}>
+                <i className="bi bi-envelope"></i> {CONTACT_EMAIL}
+              </a>
             </Reveal>
             <Reveal delay={200} direction="left">
               <div className="socials mt-4">
@@ -110,14 +96,6 @@ function Contact() {
                 className="contact-form"
                 onSubmit={handleSubmit}
               >
-                <input type="hidden" name="access_key" value={ACCESS_KEY} />
-                <input
-                  type="hidden"
-                  name="subject"
-                  value="New Portfolio Contact — Ajaya Mahanty"
-                />
-                <input type="hidden" name="redirect" value="false" />
-
                 <div className="row g-3">
                   <div className="col-md-6">
                     <label htmlFor="name" className="form-label">
@@ -163,9 +141,8 @@ function Contact() {
                       type="submit"
                       id="submit-btn"
                       className="btn-primary-cyan w-100 justify-content-center"
-                      disabled={sending}
                     >
-                      {sending ? "Sending..." : "Submit"}
+                      Submit
                     </button>
                   </div>
                 </div>

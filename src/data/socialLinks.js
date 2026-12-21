@@ -7,13 +7,13 @@ const socialLinks = [
 
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/in/ajaya-mahanty",
+    url: "https://linkedin.com/in/ajayamahanty",
     icon: "linkedin",
   },
 
   {
     name: "Email",
-    url: "mailto:ajayafullstackdev@gmail.com",
+    url: "mailto:ajayamahanty16@gmail.com",
     icon: "envelope",
   },
 

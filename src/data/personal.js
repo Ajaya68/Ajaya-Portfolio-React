@@ -12,7 +12,7 @@ const personal = {
 
   profileImage: "/images/AjayaProfile.png",
 
-  resume: "/resume/Ajaya_Mahanty_Full_Stack_Java_Developer_Resume.pdf",
+  resume: "/resume/Ajaya_FSJ_Developer_Resume.pdf",
 
   location: "Hyderabad, India",
 
@@ -33,7 +33,7 @@ const personal = {
   ],
 
   contact: {
-    email: "ajayafullstackdev@gmail.com",
+    email: "ajayamahanty16@gmail.com",
   },
 
   footer: {

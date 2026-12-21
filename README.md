@@ -20,7 +20,7 @@ Live Link 👉  https://ajayafullstackdev.netlify.app/
 - Hero section load-in animation and scroll progress bar
 - Hero section with availability badge, stats, profile image & CV download
 - Skills grid, project cards & certification cards — all rendered from data files
-- Contact form wired to [Web3Forms](https://web3forms.com)
+- Contact form opens the visitor's mail app addressed to the portfolio owner
 - Animated floating orbs in the footer
 - Back-to-top button
 - Fully responsive (mobile / tablet / desktop)
@@ -94,12 +94,12 @@ All content is data-driven. To update your site, edit the files in `src/data/` �
 | Certificates                 | `src/data/certification.js` |
 | Social links                 | `src/data/socialLinks.js`   |
 
-The contact form uses a Web3Forms access key in `src/components/Contact.jsx`.
+The contact form composes a direct email (mailto) to the address in `src/data/personal.js` (`contact.email`) — no third-party form service is used.
 
 ## Contact
 
 - GitHub: [Ajaya68](https://github.com/Ajaya68)
 - LinkedIn: [ajaya-mahanty](https://linkedin.com/in/ajaya-mahanty)
-- Email: ajayafullstackdev@gmail.com
+- Email: ajayamahanty16@gmail.com
 
 Designed & Built by © 2026 **AJAYA MAHANTY**

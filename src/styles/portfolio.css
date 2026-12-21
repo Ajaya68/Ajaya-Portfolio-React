@@ -734,6 +734,24 @@ section.contact {
   border-color: rgba(56, 189, 248, 0.4);
 }
 
+.direct-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--cyan-2);
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.4);
+  padding-bottom: 2px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.direct-mail:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
 .contact-form .form-label {
   color: #d4d4d8;
   font-size: 0.875rem;
